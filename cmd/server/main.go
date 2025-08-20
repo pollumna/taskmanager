@@ -14,14 +14,14 @@ func main() {
 		log.Fatal("ошибка загрузки конфига:", err)
 	}
 
-	conn, err := db.ConnectDB(cfg)
+	pool, err := db.ConnectDB(cfg)
 	if err != nil {
 		log.Fatal("ошибка подключения к БД:", err)
 	}
-	defer conn.Close(context.Background())
+	defer pool.Close()
 
 	var msg string
-	if err := conn.QueryRow(context.Background(), "SELECT 'Привет!'").Scan(&msg); err != nil {
+	if err := pool.QueryRow(context.Background(), "SELECT 'Привет!'").Scan(&msg); err != nil {
 		log.Printf("ошибка запроса: %v", err)
 	}
 	fmt.Println(msg)

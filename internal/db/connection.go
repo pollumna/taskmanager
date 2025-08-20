@@ -2,9 +2,9 @@ package db
 
 import (
 	"context"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func ConnectDB(cfg *Config) (*pgx.Conn, error) {
-	return pgx.Connect(context.Background(), cfg.DSN())
+func ConnectDB(cfg *Config) (*pgxpool.Pool, error) {
+	return pgxpool.New(context.Background(), cfg.DSN())
 }
