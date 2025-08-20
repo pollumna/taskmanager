@@ -25,4 +25,15 @@ func main() {
 		log.Printf("ошибка запроса: %v", err)
 	}
 	fmt.Println(msg)
+
+	//err = db.CreateUser(context.Background(), models.User{Email: "dfdf", PasswordHash: "dfjknksdnfkjd"}, pool)
+	//if err != nil {
+	//	return
+	//}
+
+	//user, err := db.GetUser(context.Background(), 1, pool)
+	//if err != nil {
+	//	return
+	//}
+	//fmt.Println(user)
 }
