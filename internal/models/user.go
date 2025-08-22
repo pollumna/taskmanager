@@ -3,7 +3,7 @@ package models
 import "time"
 
 type User struct {
-	Id           int64
+	ID           int64
 	Email        string
 	PasswordHash string
 	CreatedAt    time.Time
